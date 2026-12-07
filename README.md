@@ -183,11 +183,6 @@ I reviewed and tested the generated code and took responsibility for the final i
 - Add reporting and analytics dashboards.
 - Improve deployment reliability and monitoring.
 
-## Demo
+## Live application
 
-**GitHub repository:**\
-[https://github.com/varun1-code/SmartInvoice-AI](https://github.com/varun1-code/SmartInvoice-AI)
-
-**Live application:&#x20;**[https://smart-invoice-ai-umber.vercel.app/](https://smart-invoice-ai-umber.vercel.app/)
-
-**Video demonstration:** Sorry unable to make vedio if i get chance i can explain it one on one /face to face
+[https://smart-invoice-ai-umber.vercel.app/](https://smart-invoice-ai-umber.vercel.app/)
