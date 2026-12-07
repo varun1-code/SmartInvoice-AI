@@ -152,6 +152,11 @@ The tests helped confirm that the system does not blindly trust AI extraction. I
 
 Note: These are representative development test scenarios, not a claim that five separate production invoices passed every test.
 
+### Deployment and application logs
+
+The repository includes [logs.txt](./logs.txt), which contains Render deployment output and runtime request logs. It records successful service startup, backend health access, vendor and invoice API requests, invoice upload, PDF text extraction, Gemini analysis, and invoice approval with audit-log activity.
+
+
 ## How I used AI tools
 
 I used AI-assisted development tools during implementation to:
