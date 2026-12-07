@@ -1,0 +1,411 @@
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:10000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:41176 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [65]
+==> Your service is live 🎉
+INFO:     34.82.57.203:0 - "GET / HTTP/1.1" 200 OK
+==> 
+==> ///////////////////////////////////////////////////////////
+==> 
+==> Available at your primary URL https://smartinvoice-ai-rqff.onrender.com
+==> 
+==> ///////////////////////////////////////////////////////////
+INFO:     110.225.37.216:0 - "GET /vendors HTTP/1.1" 307 Temporary Redirect
+2026-12-07 19:44:22,275 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-12-07 19:44:22,275 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-12-07 19:44:22,370 INFO sqlalchemy.engine.Engine select current_schema()
+2026-12-07 19:44:22,370 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-12-07 19:44:22,465 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-12-07 19:44:22,465 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-12-07 19:44:22,701 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:44:22,704 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices ORDER BY invoices.created_at DESC
+2026-12-07 19:44:22,704 INFO sqlalchemy.engine.Engine [generated in 0.00020s] {}
+2026-12-07 19:44:22,705 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:44:22,707 INFO sqlalchemy.engine.Engine SELECT vendors.id AS vendors_id, vendors.name AS vendors_name, vendors.gstin AS vendors_gstin, vendors.email AS vendors_email, vendors.address AS vendors_address, vendors.created_at AS vendors_created_at 
+FROM vendors ORDER BY vendors.name ASC
+2026-12-07 19:44:22,707 INFO sqlalchemy.engine.Engine [generated in 0.00017s] {}
+2026-12-07 19:44:22,804 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:44:22,804 INFO sqlalchemy.engine.Engine [generated in 0.00023s] {'pk_1': 1}
+INFO:     110.225.37.216:0 - "GET /vendors/ HTTP/1.1" 200 OK
+2026-12-07 19:44:22,817 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     110.225.37.216:0 - "GET /invoices/ HTTP/1.1" 200 OK
+2026-12-07 19:44:22,853 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:45:08,098 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:08,100 INFO sqlalchemy.engine.Engine SELECT vendors.id AS vendors_id, vendors.name AS vendors_name, vendors.gstin AS vendors_gstin, vendors.email AS vendors_email, vendors.address AS vendors_address, vendors.created_at AS vendors_created_at 
+FROM vendors 
+WHERE vendors.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:08,100 INFO sqlalchemy.engine.Engine [generated in 0.00017s] {'id_1': 2, 'param_1': 1}
+2026-12-07 19:45:08,206 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.invoice_number = %(invoice_number_1)s::VARCHAR AND invoices.vendor_id = %(vendor_id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:08,206 INFO sqlalchemy.engine.Engine [generated in 0.00019s] {'invoice_number_1': 'BPT-2026-1042', 'vendor_id_1': 2, 'param_1': 1}
+2026-12-07 19:45:08,297 INFO sqlalchemy.engine.Engine INSERT INTO invoices (invoice_number, extracted_invoice_number, vendor_id, extracted_vendor_name, extracted_vendor_gstin, invoice_date, due_date, subtotal, cgst_amount, sgst_amount, igst_amount, tax_amount, total_amount, currency, status, file_path, extracted_text) VALUES (%(invoice_number)s::VARCHAR, %(extracted_invoice_number)s::VARCHAR, %(vendor_id)s::INTEGER, %(extracted_vendor_name)s::VARCHAR, %(extracted_vendor_gstin)s::VARCHAR, %(invoice_date)s::DATE, %(due_date)s::DATE, %(subtotal)s, %(cgst_amount)s, %(sgst_amount)s, %(igst_amount)s, %(tax_amount)s, %(total_amount)s, %(currency)s::VARCHAR, %(status)s::VARCHAR, %(file_path)s::VARCHAR, %(extracted_text)s::VARCHAR) RETURNING invoices.id, invoices.created_at
+2026-12-07 19:45:08,298 INFO sqlalchemy.engine.Engine [generated in 0.00022s] {'invoice_number': 'BPT-2026-1042', 'extracted_invoice_number': None, 'vendor_id': 2, 'extracted_vendor_name': None, 'extracted_vendor_gstin': None, 'invoice_date': None, 'due_date': None, 'subtotal': None, 'cgst_amount': None, 'sgst_amount': None, 'igst_amount': None, 'tax_amount': None, 'total_amount': None, 'currency': 'INR', 'status': 'uploaded', 'file_path': '/opt/render/project/src/backend/storage/invoices/978dc8e152a54870a9ea73ec240eefe0.pdf', 'extracted_text': None}
+2026-12-07 19:45:08,356 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:45:08,456 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:08,457 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:08,457 INFO sqlalchemy.engine.Engine [generated in 0.00013s] {'pk_1': 4}
+INFO:     110.225.37.216:0 - "POST /invoices/upload HTTP/1.1" 200 OK
+2026-12-07 19:45:08,553 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:45:09,100 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:09,102 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:09,102 INFO sqlalchemy.engine.Engine [generated in 0.00025s] {'id_1': 4, 'param_1': 1}
+2026-12-07 19:45:09,220 INFO sqlalchemy.engine.Engine UPDATE invoices SET status=%(status)s::VARCHAR, extracted_text=%(extracted_text)s::VARCHAR WHERE invoices.id = %(invoices_id)s::INTEGER
+2026-12-07 19:45:09,220 INFO sqlalchemy.engine.Engine [generated in 0.00022s] {'status': 'text_extracted', 'extracted_text': '--- Page 1 ---\nBLUEPEAK TECHNOLOGIES PVT. LTD.\n42 Innovation Park, Bengaluru, Karnataka 560001, India\nEmail: billing@bluepeak.example | Phone: +91 ... (1031 characters truncated) ... le invoice for software testing.\nFor BLUEPEAK TECHNOLOGIES PVT. LTD.\nAuthorized Signatory\nComputer-generated sample invoice; no signature required', 'invoices_id': 4}
+2026-12-07 19:45:09,275 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:45:09,375 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:09,376 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:09,376 INFO sqlalchemy.engine.Engine [cached since 0.9188s ago] {'pk_1': 4}
+INFO:     110.225.37.216:0 - "POST /invoices/4/extract HTTP/1.1" 200 OK
+2026-12-07 19:45:09,475 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:45:09,809 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:09,809 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:09,809 INFO sqlalchemy.engine.Engine [cached since 0.7072s ago] {'id_1': 4, 'param_1': 1}
+2026-12-07 19:45:22,736 INFO sqlalchemy.engine.Engine DELETE FROM invoice_line_items WHERE invoice_line_items.invoice_id = %(invoice_id_1)s::INTEGER
+2026-12-07 19:45:22,736 INFO sqlalchemy.engine.Engine [generated in 0.00029s] {'invoice_id_1': 4}
+2026-12-07 19:45:22,793 INFO sqlalchemy.engine.Engine DELETE FROM verification_results WHERE verification_results.invoice_id = %(invoice_id_1)s::INTEGER
+2026-12-07 19:45:22,793 INFO sqlalchemy.engine.Engine [generated in 0.00022s] {'invoice_id_1': 4}
+2026-12-07 19:45:22,849 INFO sqlalchemy.engine.Engine UPDATE invoices SET extracted_invoice_number=%(extracted_invoice_number)s::VARCHAR, extracted_vendor_name=%(extracted_vendor_name)s::VARCHAR, extracted_vendor_gstin=%(extracted_vendor_gstin)s::VARCHAR, invoice_date=%(invoice_date)s::DATE, due_date=%(due_date)s::DATE, subtotal=%(subtotal)s, cgst_amount=%(cgst_amount)s, sgst_amount=%(sgst_amount)s, tax_amount=%(tax_amount)s, total_amount=%(total_amount)s, status=%(status)s::VARCHAR WHERE invoices.id = %(invoices_id)s::INTEGER
+2026-12-07 19:45:22,849 INFO sqlalchemy.engine.Engine [generated in 0.00025s] {'extracted_invoice_number': 'BPT-2026-1042', 'extracted_vendor_name': 'BLUEPEAK TECHNOLOGIES PVT. LTD.', 'extracted_vendor_gstin': '29ABCDE1234F1Z5', 'invoice_date': datetime.date(2026, 12, 1), 'due_date': datetime.date(2026, 12, 31), 'subtotal': Decimal('10000.0'), 'cgst_amount': Decimal('900.0'), 'sgst_amount': Decimal('900.0'), 'tax_amount': Decimal('1800.0'), 'total_amount': Decimal('11800.0'), 'status': 'analyzed', 'invoices_id': 4}
+2026-12-07 19:45:22,904 INFO sqlalchemy.engine.Engine INSERT INTO invoice_line_items (invoice_id, description, quantity, unit_price, tax_rate, line_total) SELECT p0::INTEGER, p1::VARCHAR, p2::NUMERIC(12, 3), p3::NUMERIC(12, 2), p4::NUMERIC(5, 2), p5::NUMERIC(12, 2) FROM (VALUES (%(invoice_id__0)s::INTEG ... 275 characters truncated ... 5, sen_counter) ORDER BY sen_counter RETURNING invoice_line_items.id, invoice_line_items.id AS id__1
+2026-12-07 19:45:22,904 INFO sqlalchemy.engine.Engine [generated in 0.00011s (insertmanyvalues) 1/1 (ordered)] {'tax_rate__0': None, 'line_total__0': Decimal('8000.0'), 'quantity__0': Decimal('1.0'), 'description__0': 'Custom software development services', 'invoice_id__0': 4, 'unit_price__0': Decimal('8000.0'), 'tax_rate__1': None, 'line_total__1': Decimal('2000.0'), 'quantity__1': Decimal('2.0'), 'description__1': 'Data processing and support services', 'invoice_id__1': 4, 'unit_price__1': Decimal('1000.0')}
+2026-12-07 19:45:22,960 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:45:23,061 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:23,061 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:23,061 INFO sqlalchemy.engine.Engine [cached since 14.6s ago] {'pk_1': 4}
+2026-12-07 19:45:23,158 INFO sqlalchemy.engine.Engine SELECT invoice_line_items.id, invoice_line_items.invoice_id, invoice_line_items.description, invoice_line_items.quantity, invoice_line_items.unit_price, invoice_line_items.tax_rate, invoice_line_items.line_total 
+FROM invoice_line_items 
+WHERE invoice_line_items.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:23,158 INFO sqlalchemy.engine.Engine [generated in 0.00024s] {'pk_1': 3}
+2026-12-07 19:45:23,206 INFO sqlalchemy.engine.Engine SELECT invoice_line_items.id, invoice_line_items.invoice_id, invoice_line_items.description, invoice_line_items.quantity, invoice_line_items.unit_price, invoice_line_items.tax_rate, invoice_line_items.line_total 
+FROM invoice_line_items 
+WHERE invoice_line_items.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:23,206 INFO sqlalchemy.engine.Engine [cached since 0.04871s ago] {'pk_1': 4}
+INFO:     110.225.37.216:0 - "POST /invoices/4/analyze HTTP/1.1" 200 OK
+2026-12-07 19:45:23,255 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:45:23,635 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:23,635 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:23,635 INFO sqlalchemy.engine.Engine [cached since 14.53s ago] {'id_1': 4, 'param_1': 1}
+2026-12-07 19:45:23,740 INFO sqlalchemy.engine.Engine SELECT vendors.id AS vendors_id, vendors.name AS vendors_name, vendors.gstin AS vendors_gstin, vendors.email AS vendors_email, vendors.address AS vendors_address, vendors.created_at AS vendors_created_at 
+FROM vendors 
+WHERE vendors.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:23,740 INFO sqlalchemy.engine.Engine [cached since 15.64s ago] {'id_1': 2, 'param_1': 1}
+2026-12-07 19:45:23,794 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id != %(id_1)s::INTEGER AND invoices.extracted_invoice_number IS NOT NULL
+2026-12-07 19:45:23,794 INFO sqlalchemy.engine.Engine [generated in 0.00020s] {'id_1': 4}
+2026-12-07 19:45:23,848 INFO sqlalchemy.engine.Engine SELECT invoice_line_items.id, invoice_line_items.invoice_id, invoice_line_items.description, invoice_line_items.quantity, invoice_line_items.unit_price, invoice_line_items.tax_rate, invoice_line_items.line_total 
+FROM invoice_line_items 
+WHERE %(param_1)s::INTEGER = invoice_line_items.invoice_id
+2026-12-07 19:45:23,848 INFO sqlalchemy.engine.Engine [generated in 0.00019s] {'param_1': 4}
+2026-12-07 19:45:23,902 INFO sqlalchemy.engine.Engine DELETE FROM verification_results WHERE verification_results.invoice_id = %(invoice_id_1)s::INTEGER
+2026-12-07 19:45:23,902 INFO sqlalchemy.engine.Engine [cached since 1.109s ago] {'invoice_id_1': 4}
+2026-12-07 19:45:23,955 INFO sqlalchemy.engine.Engine UPDATE invoices SET status=%(status)s::VARCHAR WHERE invoices.id = %(invoices_id)s::INTEGER
+2026-12-07 19:45:23,956 INFO sqlalchemy.engine.Engine [generated in 0.00036s] {'status': 'needs_review', 'invoices_id': 4}
+2026-12-07 19:45:24,010 INFO sqlalchemy.engine.Engine INSERT INTO verification_results (invoice_id, check_name, status, message, confidence) SELECT p0::INTEGER, p1::VARCHAR, p2::VARCHAR, p3::VARCHAR, p4::NUMERIC(5, 2) FROM (VALUES (%(invoice_id__0)s::INTEGER, %(check_name__0)s::VARCHAR, %(status__0)s::V ... 1024 characters truncated ... RETURNING verification_results.id, verification_results.created_at, verification_results.id AS id__1
+2026-12-07 19:45:24,011 INFO sqlalchemy.engine.Engine [generated in 0.00009s (insertmanyvalues) 1/1 (ordered)] {'status__0': 'failed', 'confidence__0': None, 'check_name__0': 'vendor_gstin', 'invoice_id__0': 4, 'message__0': 'GSTIN mismatch. Registered: 29AABCB1234F1Z6, Invoice: 29ABCDE1234F1Z5', 'status__1': 'passed', 'confidence__1': None, 'check_name__1': 'invoice_number', 'invoice_id__1': 4, 'message__1': 'Invoice number matches: BPT-2026-1042', 'status__2': 'passed', 'confidence__2': None, 'check_name__2': 'duplicate_invoice', 'invoice_id__2': 4, 'message__2': 'No matching invoice was found for this vendor GSTIN and invoice number.', 'status__3': 'passed', 'confidence__3': None, 'check_name__3': 'line_item_3', 'invoice_id__3': 4, 'message__3': 'Line item calculation is correct: Custom software development services', 'status__4': 'passed', 'confidence__4': None, 'check_name__4': 'line_item_4', 'invoice_id__4': 4, 'message__4': 'Line item calculation is correct: Data processing and support services', 'status__5': 'passed', 'confidence__5': None, 'check_name__5': 'subtotal', 'invoice_id__5': 4, 'message__5': 'Subtotal matches: 10000.00', 'status__6': 'passed', 'confidence__6': None, 'check_name__6': 'tax_amount', 'invoice_id__6': 4, 'message__6': 'Tax calculation matches: 1800.00', 'status__7': 'passed', 'confidence__7': None, 'check_name__7': 'grand_total', 'invoice_id__7': 4, 'message__7': 'Grand total matches: 11800.00'}
+2026-12-07 19:45:24,067 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:45:24,167 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:24,168 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:24,168 INFO sqlalchemy.engine.Engine [generated in 0.00017s] {'pk_1': 4}
+INFO:     110.225.37.216:0 - "POST /invoices/4/verify HTTP/1.1" 200 OK
+2026-12-07 19:45:24,264 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:45:24,672 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:24,672 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:24,672 INFO sqlalchemy.engine.Engine [cached since 15.57s ago] {'id_1': 4, 'param_1': 1}
+2026-12-07 19:45:24,777 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:24,777 INFO sqlalchemy.engine.Engine [cached since 61.97s ago] {'pk_1': 2}
+2026-12-07 19:45:24,830 INFO sqlalchemy.engine.Engine SELECT invoice_line_items.id, invoice_line_items.invoice_id, invoice_line_items.description, invoice_line_items.quantity, invoice_line_items.unit_price, invoice_line_items.tax_rate, invoice_line_items.line_total 
+FROM invoice_line_items 
+WHERE %(param_1)s::INTEGER = invoice_line_items.invoice_id
+2026-12-07 19:45:24,830 INFO sqlalchemy.engine.Engine [cached since 0.9818s ago] {'param_1': 4}
+2026-12-07 19:45:24,884 INFO sqlalchemy.engine.Engine SELECT verification_results.id, verification_results.invoice_id, verification_results.check_name, verification_results.status, verification_results.message, verification_results.confidence, verification_results.created_at 
+FROM verification_results 
+WHERE %(param_1)s::INTEGER = verification_results.invoice_id
+2026-12-07 19:45:24,884 INFO sqlalchemy.engine.Engine [generated in 0.00018s] {'param_1': 4}
+INFO:     110.225.37.216:0 - "GET /invoices/4 HTTP/1.1" 200 OK
+2026-12-07 19:45:24,937 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:45:25,688 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:25,688 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:45:25,688 INFO sqlalchemy.engine.Engine [cached since 16.59s ago] {'id_1': 4, 'param_1': 1}
+2026-12-07 19:45:25,785 INFO sqlalchemy.engine.Engine SELECT audit_logs.id AS audit_logs_id, audit_logs.invoice_id AS audit_logs_invoice_id, audit_logs.action AS audit_logs_action, audit_logs.details AS audit_logs_details, audit_logs.created_at AS audit_logs_created_at 
+FROM audit_logs 
+WHERE audit_logs.invoice_id = %(invoice_id_1)s::INTEGER ORDER BY audit_logs.created_at DESC
+2026-12-07 19:45:25,785 INFO sqlalchemy.engine.Engine [generated in 0.00020s] {'invoice_id_1': 4}
+INFO:     110.225.37.216:0 - "GET /invoices/4/audit-logs HTTP/1.1" 200 OK
+2026-12-07 19:45:25,835 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:45:26,167 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:45:26,168 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices ORDER BY invoices.created_at DESC
+2026-12-07 19:45:26,168 INFO sqlalchemy.engine.Engine [cached since 63.46s ago] {}
+2026-12-07 19:45:26,273 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:26,273 INFO sqlalchemy.engine.Engine [cached since 63.47s ago] {'pk_1': 2}
+2026-12-07 19:45:26,326 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:45:26,326 INFO sqlalchemy.engine.Engine [cached since 63.52s ago] {'pk_1': 1}
+INFO:     110.225.37.216:0 - "GET /invoices/ HTTP/1.1" 200 OK
+2026-12-07 19:45:26,379 INFO sqlalchemy.engine.Engine ROLLBACK
+==> Detected service running on port 10000
+==> Docs on specifying a port: https://render.com/docs/web-services#port-binding
+2026-12-07 19:53:32,387 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:32,388 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.invoice_number = %(invoice_number_1)s::VARCHAR AND invoices.vendor_id IS NULL 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:53:32,388 INFO sqlalchemy.engine.Engine [generated in 0.00016s] {'invoice_number_1': 'DEMO-DUP-003', 'param_1': 1}
+2026-12-07 19:53:32,525 INFO sqlalchemy.engine.Engine INSERT INTO invoices (invoice_number, extracted_invoice_number, vendor_id, extracted_vendor_name, extracted_vendor_gstin, invoice_date, due_date, subtotal, cgst_amount, sgst_amount, igst_amount, tax_amount, total_amount, currency, status, file_path, extracted_text) VALUES (%(invoice_number)s::VARCHAR, %(extracted_invoice_number)s::VARCHAR, %(vendor_id)s::INTEGER, %(extracted_vendor_name)s::VARCHAR, %(extracted_vendor_gstin)s::VARCHAR, %(invoice_date)s::DATE, %(due_date)s::DATE, %(subtotal)s, %(cgst_amount)s, %(sgst_amount)s, %(igst_amount)s, %(tax_amount)s, %(total_amount)s, %(currency)s::VARCHAR, %(status)s::VARCHAR, %(file_path)s::VARCHAR, %(extracted_text)s::VARCHAR) RETURNING invoices.id, invoices.created_at
+2026-12-07 19:53:32,526 INFO sqlalchemy.engine.Engine [cached since 504.2s ago] {'invoice_number': 'DEMO-DUP-003', 'extracted_invoice_number': None, 'vendor_id': None, 'extracted_vendor_name': None, 'extracted_vendor_gstin': None, 'invoice_date': None, 'due_date': None, 'subtotal': None, 'cgst_amount': None, 'sgst_amount': None, 'igst_amount': None, 'tax_amount': None, 'total_amount': None, 'currency': 'INR', 'status': 'uploaded', 'file_path': '/opt/render/project/src/backend/storage/invoices/d1e08b6a3fcc44ac888392814fcc99d9.pdf', 'extracted_text': None}
+2026-12-07 19:53:32,581 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:53:32,935 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:32,935 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:53:32,935 INFO sqlalchemy.engine.Engine [cached since 504.5s ago] {'pk_1': 5}
+INFO:     110.225.37.216:0 - "POST /invoices/upload HTTP/1.1" 200 OK
+2026-12-07 19:53:33,031 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:53:33,354 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:33,355 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:53:33,355 INFO sqlalchemy.engine.Engine [cached since 504.3s ago] {'id_1': 5, 'param_1': 1}
+2026-12-07 19:53:33,453 INFO sqlalchemy.engine.Engine UPDATE invoices SET status=%(status)s::VARCHAR, extracted_text=%(extracted_text)s::VARCHAR WHERE invoices.id = %(invoices_id)s::INTEGER
+2026-12-07 19:53:33,453 INFO sqlalchemy.engine.Engine [cached since 504.2s ago] {'status': 'text_extracted', 'extracted_text': '--- Page 1 ---\nTAX INVOICE\nNandi Electrical Traders\n42 Industrial Layout, Bengaluru, Karnataka - 560001\nGSTIN: 29AABCN1234D1Z6\nInvoice Number: D ... (238 characters truncated) ... 80.00\nGrand Total\n2,360.00\nAmount in words: Demo invoice amount in Indian Rupees.\nNote: Upload this original invoice first.\nAuthorised Signatory', 'invoices_id': 5}
+2026-12-07 19:53:33,503 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:53:33,598 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:33,598 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:53:33,598 INFO sqlalchemy.engine.Engine [cached since 505.1s ago] {'pk_1': 5}
+INFO:     110.225.37.216:0 - "POST /invoices/5/extract HTTP/1.1" 200 OK
+2026-12-07 19:53:33,694 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:53:34,019 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:34,019 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:53:34,019 INFO sqlalchemy.engine.Engine [cached since 504.9s ago] {'id_1': 5, 'param_1': 1}
+2026-12-07 19:53:42,001 INFO sqlalchemy.engine.Engine DELETE FROM invoice_line_items WHERE invoice_line_items.invoice_id = %(invoice_id_1)s::INTEGER
+2026-12-07 19:53:42,001 INFO sqlalchemy.engine.Engine [cached since 499.3s ago] {'invoice_id_1': 5}
+2026-12-07 19:53:42,053 INFO sqlalchemy.engine.Engine DELETE FROM verification_results WHERE verification_results.invoice_id = %(invoice_id_1)s::INTEGER
+2026-12-07 19:53:42,053 INFO sqlalchemy.engine.Engine [cached since 499.3s ago] {'invoice_id_1': 5}
+2026-12-07 19:53:42,104 INFO sqlalchemy.engine.Engine UPDATE invoices SET extracted_invoice_number=%(extracted_invoice_number)s::VARCHAR, extracted_vendor_name=%(extracted_vendor_name)s::VARCHAR, extracted_vendor_gstin=%(extracted_vendor_gstin)s::VARCHAR, invoice_date=%(invoice_date)s::DATE, subtotal=%(subtotal)s, cgst_amount=%(cgst_amount)s, sgst_amount=%(sgst_amount)s, tax_amount=%(tax_amount)s, total_amount=%(total_amount)s, status=%(status)s::VARCHAR WHERE invoices.id = %(invoices_id)s::INTEGER
+2026-12-07 19:53:42,104 INFO sqlalchemy.engine.Engine [generated in 0.00028s] {'extracted_invoice_number': 'DEMO-DUP-003', 'extracted_vendor_name': 'Nandi Electrical Traders', 'extracted_vendor_gstin': '29AABCN1234D1Z6', 'invoice_date': datetime.date(2026, 12, 6), 'subtotal': Decimal('2000.0'), 'cgst_amount': Decimal('180.0'), 'sgst_amount': Decimal('180.0'), 'tax_amount': Decimal('360.0'), 'total_amount': Decimal('2360.0'), 'status': 'analyzed', 'invoices_id': 5}
+2026-12-07 19:53:42,153 INFO sqlalchemy.engine.Engine INSERT INTO invoice_line_items (invoice_id, description, quantity, unit_price, tax_rate, line_total) VALUES (%(invoice_id)s::INTEGER, %(description)s::VARCHAR, %(quantity)s, %(unit_price)s, %(tax_rate)s, %(line_total)s) RETURNING invoice_line_items.id
+2026-12-07 19:53:42,153 INFO sqlalchemy.engine.Engine [generated in 0.00018s] {'invoice_id': 5, 'description': 'LED Panel Light 24W', 'quantity': Decimal('4.0'), 'unit_price': Decimal('500.0'), 'tax_rate': None, 'line_total': Decimal('2000.0')}
+2026-12-07 19:53:42,203 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:53:42,298 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:42,299 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:53:42,299 INFO sqlalchemy.engine.Engine [cached since 513.8s ago] {'pk_1': 5}
+2026-12-07 19:53:42,394 INFO sqlalchemy.engine.Engine SELECT invoice_line_items.id, invoice_line_items.invoice_id, invoice_line_items.description, invoice_line_items.quantity, invoice_line_items.unit_price, invoice_line_items.tax_rate, invoice_line_items.line_total 
+FROM invoice_line_items 
+WHERE invoice_line_items.id = %(pk_1)s::INTEGER
+2026-12-07 19:53:42,394 INFO sqlalchemy.engine.Engine [cached since 499.2s ago] {'pk_1': 5}
+INFO:     110.225.37.216:0 - "POST /invoices/5/analyze HTTP/1.1" 200 OK
+2026-12-07 19:53:42,443 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:53:42,829 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:42,829 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:53:42,829 INFO sqlalchemy.engine.Engine [cached since 513.7s ago] {'id_1': 5, 'param_1': 1}
+2026-12-07 19:53:42,925 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id != %(id_1)s::INTEGER AND invoices.extracted_invoice_number IS NOT NULL
+2026-12-07 19:53:42,925 INFO sqlalchemy.engine.Engine [cached since 499.1s ago] {'id_1': 5}
+2026-12-07 19:53:42,974 INFO sqlalchemy.engine.Engine SELECT invoice_line_items.id, invoice_line_items.invoice_id, invoice_line_items.description, invoice_line_items.quantity, invoice_line_items.unit_price, invoice_line_items.tax_rate, invoice_line_items.line_total 
+FROM invoice_line_items 
+WHERE %(param_1)s::INTEGER = invoice_line_items.invoice_id
+2026-12-07 19:53:42,974 INFO sqlalchemy.engine.Engine [cached since 499.1s ago] {'param_1': 5}
+2026-12-07 19:53:43,023 INFO sqlalchemy.engine.Engine DELETE FROM verification_results WHERE verification_results.invoice_id = %(invoice_id_1)s::INTEGER
+2026-12-07 19:53:43,023 INFO sqlalchemy.engine.Engine [cached since 500.2s ago] {'invoice_id_1': 5}
+2026-12-07 19:53:43,072 INFO sqlalchemy.engine.Engine UPDATE invoices SET status=%(status)s::VARCHAR WHERE invoices.id = %(invoices_id)s::INTEGER
+2026-12-07 19:53:43,072 INFO sqlalchemy.engine.Engine [cached since 499.1s ago] {'status': 'needs_review', 'invoices_id': 5}
+2026-12-07 19:53:43,120 INFO sqlalchemy.engine.Engine INSERT INTO verification_results (invoice_id, check_name, status, message, confidence) SELECT p0::INTEGER, p1::VARCHAR, p2::VARCHAR, p3::VARCHAR, p4::NUMERIC(5, 2) FROM (VALUES (%(invoice_id__0)s::INTEGER, %(check_name__0)s::VARCHAR, %(status__0)s::V ... 895 characters truncated ... RETURNING verification_results.id, verification_results.created_at, verification_results.id AS id__1
+2026-12-07 19:53:43,120 INFO sqlalchemy.engine.Engine [cached since 499.1s ago (insertmanyvalues) 1/1 (ordered)] {'status__0': 'needs_review', 'confidence__0': None, 'check_name__0': 'vendor_gstin', 'invoice_id__0': 5, 'message__0': 'No registered vendor found for GSTIN: 29AABCN1234D1Z6. Manual vendor verification is required.', 'status__1': 'passed', 'confidence__1': None, 'check_name__1': 'invoice_number', 'invoice_id__1': 5, 'message__1': 'Invoice number matches: DEMO-DUP-003', 'status__2': 'passed', 'confidence__2': None, 'check_name__2': 'duplicate_invoice', 'invoice_id__2': 5, 'message__2': 'No matching invoice was found for this vendor GSTIN and invoice number.', 'status__3': 'passed', 'confidence__3': None, 'check_name__3': 'line_item_5', 'invoice_id__3': 5, 'message__3': 'Line item calculation is correct: LED Panel Light 24W', 'status__4': 'passed', 'confidence__4': None, 'check_name__4': 'subtotal', 'invoice_id__4': 5, 'message__4': 'Subtotal matches: 2000.00', 'status__5': 'passed', 'confidence__5': None, 'check_name__5': 'tax_amount', 'invoice_id__5': 5, 'message__5': 'Tax calculation matches: 360.00', 'status__6': 'passed', 'confidence__6': None, 'check_name__6': 'grand_total', 'invoice_id__6': 5, 'message__6': 'Grand total matches: 2360.00'}
+2026-12-07 19:53:43,171 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:53:43,267 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:43,267 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:53:43,267 INFO sqlalchemy.engine.Engine [cached since 499.1s ago] {'pk_1': 5}
+INFO:     110.225.37.216:0 - "POST /invoices/5/verify HTTP/1.1" 200 OK
+2026-12-07 19:53:43,363 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:53:43,672 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:43,672 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:53:43,672 INFO sqlalchemy.engine.Engine [cached since 514.6s ago] {'id_1': 5, 'param_1': 1}
+2026-12-07 19:53:43,768 INFO sqlalchemy.engine.Engine SELECT invoice_line_items.id, invoice_line_items.invoice_id, invoice_line_items.description, invoice_line_items.quantity, invoice_line_items.unit_price, invoice_line_items.tax_rate, invoice_line_items.line_total 
+FROM invoice_line_items 
+WHERE %(param_1)s::INTEGER = invoice_line_items.invoice_id
+2026-12-07 19:53:43,768 INFO sqlalchemy.engine.Engine [cached since 499.9s ago] {'param_1': 5}
+2026-12-07 19:53:43,816 INFO sqlalchemy.engine.Engine SELECT verification_results.id, verification_results.invoice_id, verification_results.check_name, verification_results.status, verification_results.message, verification_results.confidence, verification_results.created_at 
+FROM verification_results 
+WHERE %(param_1)s::INTEGER = verification_results.invoice_id
+2026-12-07 19:53:43,816 INFO sqlalchemy.engine.Engine [cached since 498.9s ago] {'param_1': 5}
+INFO:     110.225.37.216:0 - "GET /invoices/5 HTTP/1.1" 200 OK
+2026-12-07 19:53:43,865 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:53:44,189 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:44,189 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:53:44,189 INFO sqlalchemy.engine.Engine [cached since 515.1s ago] {'id_1': 5, 'param_1': 1}
+2026-12-07 19:53:44,285 INFO sqlalchemy.engine.Engine SELECT audit_logs.id AS audit_logs_id, audit_logs.invoice_id AS audit_logs_invoice_id, audit_logs.action AS audit_logs_action, audit_logs.details AS audit_logs_details, audit_logs.created_at AS audit_logs_created_at 
+FROM audit_logs 
+WHERE audit_logs.invoice_id = %(invoice_id_1)s::INTEGER ORDER BY audit_logs.created_at DESC
+2026-12-07 19:53:44,285 INFO sqlalchemy.engine.Engine [cached since 498.5s ago] {'invoice_id_1': 5}
+INFO:     110.225.37.216:0 - "GET /invoices/5/audit-logs HTTP/1.1" 200 OK
+2026-12-07 19:53:44,337 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:53:44,670 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:53:44,671 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices ORDER BY invoices.created_at DESC
+2026-12-07 19:53:44,671 INFO sqlalchemy.engine.Engine [cached since 562s ago] {}
+2026-12-07 19:53:44,767 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:53:44,767 INFO sqlalchemy.engine.Engine [cached since 562s ago] {'pk_1': 2}
+2026-12-07 19:53:44,819 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:53:44,819 INFO sqlalchemy.engine.Engine [cached since 562s ago] {'pk_1': 1}
+INFO:     110.225.37.216:0 - "GET /invoices/ HTTP/1.1" 200 OK
+2026-12-07 19:53:44,869 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     110.225.37.216:0 - "OPTIONS /invoices/5/approve HTTP/1.1" 200 OK
+2026-12-07 19:54:12,930 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:54:12,930 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:54:12,930 INFO sqlalchemy.engine.Engine [cached since 543.8s ago] {'id_1': 5, 'param_1': 1}
+2026-12-07 19:54:13,026 INFO sqlalchemy.engine.Engine SELECT duplicate_reviews.id AS duplicate_reviews_id, duplicate_reviews.invoice_id AS duplicate_reviews_invoice_id, duplicate_reviews.matched_invoice_id AS duplicate_reviews_matched_invoice_id, duplicate_reviews.reviewer AS duplicate_reviews_reviewer, duplicate_reviews.decision AS duplicate_reviews_decision, duplicate_reviews.comments AS duplicate_reviews_comments, duplicate_reviews.created_at AS duplicate_reviews_created_at 
+FROM duplicate_reviews 
+WHERE duplicate_reviews.invoice_id = %(invoice_id_1)s::INTEGER AND duplicate_reviews.decision = %(decision_1)s::VARCHAR ORDER BY duplicate_reviews.id DESC 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:54:13,027 INFO sqlalchemy.engine.Engine [generated in 0.00020s] {'invoice_id_1': 5, 'decision_1': 'confirmed_duplicate', 'param_1': 1}
+2026-12-07 19:54:13,078 INFO sqlalchemy.engine.Engine SELECT verification_results.id AS verification_results_id, verification_results.invoice_id AS verification_results_invoice_id, verification_results.check_name AS verification_results_check_name, verification_results.status AS verification_results_status, verification_results.message AS verification_results_message, verification_results.confidence AS verification_results_confidence, verification_results.created_at AS verification_results_created_at 
+FROM verification_results 
+WHERE verification_results.invoice_id = %(invoice_id_1)s::INTEGER AND verification_results.status = %(status_1)s::VARCHAR
+2026-12-07 19:54:13,078 INFO sqlalchemy.engine.Engine [generated in 0.00020s] {'invoice_id_1': 5, 'status_1': 'failed'}
+2026-12-07 19:54:13,132 INFO sqlalchemy.engine.Engine INSERT INTO audit_logs (invoice_id, action, details) VALUES (%(invoice_id)s::INTEGER, %(action)s::VARCHAR, %(details)s::VARCHAR) RETURNING audit_logs.id, audit_logs.created_at
+2026-12-07 19:54:13,133 INFO sqlalchemy.engine.Engine [generated in 0.00017s] {'invoice_id': 5, 'action': 'invoice_approved', 'details': 'Approved by: Varun. Comments: 29AABCN1234D1Z6'}
+2026-12-07 19:54:13,182 INFO sqlalchemy.engine.Engine UPDATE invoices SET status=%(status)s::VARCHAR WHERE invoices.id = %(invoices_id)s::INTEGER
+2026-12-07 19:54:13,182 INFO sqlalchemy.engine.Engine [cached since 529.2s ago] {'status': 'approved', 'invoices_id': 5}
+2026-12-07 19:54:13,230 INFO sqlalchemy.engine.Engine COMMIT
+2026-12-07 19:54:13,326 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:54:13,327 INFO sqlalchemy.engine.Engine SELECT invoices.id, invoices.invoice_number, invoices.extracted_invoice_number, invoices.vendor_id, invoices.extracted_vendor_name, invoices.extracted_vendor_gstin, invoices.invoice_date, invoices.due_date, invoices.subtotal, invoices.cgst_amount, invoices.sgst_amount, invoices.igst_amount, invoices.tax_amount, invoices.total_amount, invoices.currency, invoices.status, invoices.file_path, invoices.extracted_text, invoices.created_at 
+FROM invoices 
+WHERE invoices.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:13,327 INFO sqlalchemy.engine.Engine [cached since 544.9s ago] {'pk_1': 5}
+INFO:     110.225.37.216:0 - "POST /invoices/5/approve HTTP/1.1" 200 OK
+2026-12-07 19:54:13,427 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:54:13,957 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:54:13,957 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices ORDER BY invoices.created_at DESC
+2026-12-07 19:54:13,957 INFO sqlalchemy.engine.Engine [cached since 591.3s ago] {}
+2026-12-07 19:54:14,053 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:14,054 INFO sqlalchemy.engine.Engine [cached since 591.2s ago] {'pk_1': 2}
+2026-12-07 19:54:14,102 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:14,102 INFO sqlalchemy.engine.Engine [cached since 591.3s ago] {'pk_1': 1}
+INFO:     110.225.37.216:0 - "GET /invoices/ HTTP/1.1" 200 OK
+2026-12-07 19:54:14,155 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:54:14,477 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:54:14,478 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices 
+WHERE invoices.id = %(id_1)s::INTEGER 
+ LIMIT %(param_1)s::INTEGER
+2026-12-07 19:54:14,478 INFO sqlalchemy.engine.Engine [cached since 545.4s ago] {'id_1': 5, 'param_1': 1}
+2026-12-07 19:54:14,574 INFO sqlalchemy.engine.Engine SELECT audit_logs.id AS audit_logs_id, audit_logs.invoice_id AS audit_logs_invoice_id, audit_logs.action AS audit_logs_action, audit_logs.details AS audit_logs_details, audit_logs.created_at AS audit_logs_created_at 
+FROM audit_logs 
+WHERE audit_logs.invoice_id = %(invoice_id_1)s::INTEGER ORDER BY audit_logs.created_at DESC
+2026-12-07 19:54:14,574 INFO sqlalchemy.engine.Engine [cached since 528.8s ago] {'invoice_id_1': 5}
+INFO:     110.225.37.216:0 - "GET /invoices/5/audit-logs HTTP/1.1" 200 OK
+2026-12-07 19:54:14,626 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:54:20,659 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:54:20,659 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices ORDER BY invoices.created_at DESC
+2026-12-07 19:54:20,659 INFO sqlalchemy.engine.Engine [cached since 598s ago] {}
+2026-12-07 19:54:20,755 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:20,755 INFO sqlalchemy.engine.Engine [cached since 598s ago] {'pk_1': 2}
+2026-12-07 19:54:20,803 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:20,803 INFO sqlalchemy.engine.Engine [cached since 598s ago] {'pk_1': 1}
+INFO:     110.225.37.216:0 - "GET /invoices/ HTTP/1.1" 200 OK
+2026-12-07 19:54:20,852 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:54:22,543 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:54:22,544 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices ORDER BY invoices.created_at DESC
+2026-12-07 19:54:22,544 INFO sqlalchemy.engine.Engine [cached since 599.8s ago] {}
+2026-12-07 19:54:22,639 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:22,639 INFO sqlalchemy.engine.Engine [cached since 599.8s ago] {'pk_1': 2}
+2026-12-07 19:54:22,687 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:22,688 INFO sqlalchemy.engine.Engine [cached since 599.9s ago] {'pk_1': 1}
+INFO:     110.225.37.216:0 - "GET /invoices/ HTTP/1.1" 200 OK
+2026-12-07 19:54:22,737 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-12-07 19:54:24,543 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-12-07 19:54:24,543 INFO sqlalchemy.engine.Engine SELECT invoices.id AS invoices_id, invoices.invoice_number AS invoices_invoice_number, invoices.extracted_invoice_number AS invoices_extracted_invoice_number, invoices.vendor_id AS invoices_vendor_id, invoices.extracted_vendor_name AS invoices_extracted_vendor_name, invoices.extracted_vendor_gstin AS invoices_extracted_vendor_gstin, invoices.invoice_date AS invoices_invoice_date, invoices.due_date AS invoices_due_date, invoices.subtotal AS invoices_subtotal, invoices.cgst_amount AS invoices_cgst_amount, invoices.sgst_amount AS invoices_sgst_amount, invoices.igst_amount AS invoices_igst_amount, invoices.tax_amount AS invoices_tax_amount, invoices.total_amount AS invoices_total_amount, invoices.currency AS invoices_currency, invoices.status AS invoices_status, invoices.file_path AS invoices_file_path, invoices.extracted_text AS invoices_extracted_text, invoices.created_at AS invoices_created_at 
+FROM invoices ORDER BY invoices.created_at DESC
+2026-12-07 19:54:24,543 INFO sqlalchemy.engine.Engine [cached since 601.8s ago] {}
+2026-12-07 19:54:24,639 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:24,639 INFO sqlalchemy.engine.Engine [cached since 601.8s ago] {'pk_1': 2}
+2026-12-07 19:54:24,687 INFO sqlalchemy.engine.Engine SELECT vendors.id, vendors.name, vendors.gstin, vendors.email, vendors.address, vendors.created_at 
+FROM vendors 
+WHERE vendors.id = %(pk_1)s::INTEGER
+2026-12-07 19:54:24,687 INFO sqlalchemy.engine.Engine [cached since 601.9s ago] {'pk_1': 1}
+INFO:     110.225.37.216:0 - "GET /invoices/ HTTP/1.1" 200 OK
+2026-12-07 19:54:24,736 INFO sqlalchemy.engine.Engine ROLLBACK
