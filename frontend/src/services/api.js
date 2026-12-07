@@ -81,3 +81,9 @@ export const getInvoiceAuditLogs = async (invoiceId) => {
 };
 
 export default api;
+
+
+export const createVendor = async (vendorData) => {
+  const response = await api.post("/vendors/", vendorData);
+  return response.data;
+};

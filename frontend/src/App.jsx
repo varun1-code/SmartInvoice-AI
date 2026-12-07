@@ -30,6 +30,7 @@ import {
   getInvoiceDetails,
   approveInvoice,
   rejectInvoice,
+  createVendor,
 } from "./services/api";
 
 function getApiErrorMessage(error, fallback = "Something went wrong. Please try again.") {
@@ -61,6 +62,17 @@ function App() {
   const [view, setView] = useState("dashboard");
   const [vendorId, setVendorId] = useState("");
   const [invoiceNumber, setInvoiceNumber] = useState("");
+
+  // Vendor management states
+  const [vendorForm, setVendorForm] = useState({
+    name: "",
+    gstin: "",
+    email: "",
+    address: "",
+  });
+  const [savingVendor, setSavingVendor] = useState(false);
+  const [vendorMessage, setVendorMessage] = useState(null);
+  const [vendorSearch, setVendorSearch] = useState("");
 
   // Processing states
   const [loadingVendors, setLoadingVendors] = useState(true);
@@ -219,6 +231,53 @@ function App() {
       setProcessingStep("");
     } finally {
       setUploading(false);
+    }
+  };
+
+  // Create a vendor and refresh the vendor list
+  const handleCreateVendor = async (event) => {
+    event.preventDefault();
+    setVendorMessage(null);
+
+    const name = vendorForm.name.trim();
+    const gstin = vendorForm.gstin.trim().toUpperCase();
+    const email = vendorForm.email.trim();
+
+    if (!name) {
+      setVendorMessage({ type: "error", text: "Vendor name is required." });
+      return;
+    }
+
+    if (gstin && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstin)) {
+      setVendorMessage({ type: "error", text: "Please enter a valid 15-character GSTIN." });
+      return;
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setVendorMessage({ type: "error", text: "Please enter a valid email address." });
+      return;
+    }
+
+    setSavingVendor(true);
+    try {
+      await createVendor({
+        name,
+        gstin: gstin || null,
+        email: email || null,
+        address: vendorForm.address.trim() || null,
+      });
+
+      const updatedVendors = await getVendors();
+      setVendors(updatedVendors);
+      setVendorForm({ name: "", gstin: "", email: "", address: "" });
+      setVendorMessage({ type: "success", text: "Vendor created successfully." });
+    } catch (err) {
+      setVendorMessage({
+        type: "error",
+        text: getApiErrorMessage(err, "Unable to create vendor."),
+      });
+    } finally {
+      setSavingVendor(false);
     }
   };
 
@@ -457,8 +516,12 @@ function App() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => { setInvoiceDetails(null); setView("dashboard"); fetchInvoices(); }}
-            className="text-sm font-medium px-3 py-2 rounded-lg hover:bg-gray-100"
+            className={`text-sm font-medium px-3 py-2 rounded-lg ${view === "dashboard" ? "bg-gray-100" : "hover:bg-gray-100"}`}
           >Dashboard</button>
+          <button
+            onClick={() => { setInvoiceDetails(null); setView("vendors"); setVendorMessage(null); getVendors().then(setVendors).catch((err) => setVendorMessage({ type: "error", text: getApiErrorMessage(err, "Unable to load vendors.") })); }}
+            className={`text-sm font-medium px-3 py-2 rounded-lg ${view === "vendors" ? "bg-gray-100" : "hover:bg-gray-100"}`}
+          >Vendors</button>
           <button
             onClick={() => { setInvoiceDetails(null); setView("upload"); setError(""); setReviewMessage(null); }}
             className="text-sm font-semibold px-4 py-2 rounded-lg bg-[#19345B] text-white hover:bg-blue-800"
@@ -571,6 +634,86 @@ function App() {
                   </table>
                 </div>
               )}
+            </div>
+          </section>
+        )}
+
+        {/* Vendor management */}
+        {view === "vendors" && !invoiceDetails && (
+          <section className="space-y-7">
+            <div>
+              <h3 className="text-2xl font-bold">Vendor management</h3>
+              <p className="text-sm text-gray-500 mt-1">Register suppliers and manage their details.</p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+              <form onSubmit={handleCreateVendor} className="lg:col-span-2 bg-white border border-gray-200 rounded-2xl shadow-sm p-6 space-y-4">
+                <div className="flex items-center gap-2 mb-1">
+                  <Building2 className="text-blue-600" size={21} />
+                  <h4 className="font-semibold text-lg">Add new vendor</h4>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Vendor name <span className="text-red-500">*</span></label>
+                  <input required maxLength={200} value={vendorForm.name} onChange={(e) => setVendorForm((v) => ({ ...v, name: e.target.value }))} placeholder="e.g. Aarav Office Supplies Pvt Ltd" className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">GSTIN</label>
+                  <input maxLength={15} value={vendorForm.gstin} onChange={(e) => setVendorForm((v) => ({ ...v, gstin: e.target.value.toUpperCase() }))} placeholder="15-character GSTIN" className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm uppercase focus:ring-2 focus:ring-blue-500 outline-none" />
+                  <p className="text-xs text-gray-400 mt-1">Leave blank for an unregistered vendor.</p>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Email</label>
+                  <input type="email" maxLength={254} value={vendorForm.email} onChange={(e) => setVendorForm((v) => ({ ...v, email: e.target.value }))} placeholder="vendor@example.com" className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">Address</label>
+                  <textarea rows={3} maxLength={500} value={vendorForm.address} onChange={(e) => setVendorForm((v) => ({ ...v, address: e.target.value }))} placeholder="Vendor business address" className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none resize-y" />
+                </div>
+                {vendorMessage && (
+                  <div className={`p-3 rounded-lg border text-sm ${vendorMessage.type === "success" ? "bg-green-50 text-green-800 border-green-200" : "bg-red-50 text-red-700 border-red-200"}`}>
+                    <div className="flex items-start gap-2">
+                      {vendorMessage.type === "success" ? <CheckCircle2 size={18} className="shrink-0" /> : <AlertCircle size={18} className="shrink-0" />}
+                      <span>{vendorMessage.text}</span>
+                    </div>
+                  </div>
+                )}
+                <button type="submit" disabled={savingVendor} className="w-full bg-[#19345B] hover:bg-blue-800 disabled:bg-gray-300 text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2">
+                  {savingVendor ? <><Loader2 size={18} className="animate-spin" /> Saving...</> : "+ Create vendor"}
+                </button>
+              </form>
+
+              <div className="lg:col-span-3 bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                <div className="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div>
+                    <h4 className="font-semibold text-lg">Registered vendors</h4>
+                    <p className="text-sm text-gray-500 mt-1">{vendors.length} vendor{vendors.length === 1 ? "" : "s"} in your database</p>
+                  </div>
+                  <button type="button" onClick={async () => { setLoadingVendors(true); try { setVendors(await getVendors()); } catch (err) { setVendorMessage({ type: "error", text: getApiErrorMessage(err, "Unable to refresh vendors.") }); } finally { setLoadingVendors(false); } }} className="border rounded-lg px-3 py-2 text-sm hover:bg-gray-50">Refresh list</button>
+                </div>
+                <div className="p-5 border-b border-gray-100">
+                  <input value={vendorSearch} onChange={(e) => setVendorSearch(e.target.value)} placeholder="Search by vendor name or GSTIN..." className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                </div>
+                {loadingVendors ? (
+                  <div className="p-10 text-center text-sm text-gray-500">Loading vendors...</div>
+                ) : vendors.filter((v) => `${v.name || ""} ${v.gstin || ""}`.toLowerCase().includes(vendorSearch.toLowerCase())).length === 0 ? (
+                  <div className="p-10 text-center text-sm text-gray-500">No vendors found. Add your first vendor using the form.</div>
+                ) : (
+                  <div className="divide-y divide-gray-100">
+                    {vendors.filter((v) => `${v.name || ""} ${v.gstin || ""}`.toLowerCase().includes(vendorSearch.toLowerCase())).map((vendor) => (
+                      <div key={vendor.id} className="p-5 flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0"><Building2 size={20} className="text-blue-600" /></div>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold break-words">{vendor.name}</p>
+                          <p className="text-sm text-gray-500 mt-1">GSTIN: {vendor.gstin || "Not provided"}</p>
+                          {vendor.email && <p className="text-sm text-gray-500">{vendor.email}</p>}
+                          {vendor.address && <p className="text-sm text-gray-500 mt-1">{vendor.address}</p>}
+                        </div>
+                        <span className="text-xs bg-green-50 text-green-700 rounded-full px-2.5 py-1">ID: {vendor.id}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </section>
         )}
