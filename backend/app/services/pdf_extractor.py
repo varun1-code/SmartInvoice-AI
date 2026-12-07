@@ -1,4 +1,6 @@
 
+import os
+import shutil
 import pytesseract
 import pymupdf
 
@@ -6,10 +8,15 @@ from pathlib import Path
 from PIL import Image
 import io
 
-# Tesseract OCR executable path on Windows
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
+# Use the configured Tesseract executable, or find it on PATH.
+tesseract_path = os.getenv("TESSERACT_CMD") or shutil.which("tesseract")
+
+if tesseract_path:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path
+elif os.name == "nt":
+    pytesseract.pytesseract.tesseract_cmd = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
 
 
 def extract_text_from_pdf(file_path: str) -> str:
@@ -26,20 +33,12 @@ def extract_text_from_pdf(file_path: str) -> str:
     extracted_pages = []
 
     with pymupdf.open(path) as pdf:
-
         for page_number, page in enumerate(pdf, start=1):
-
-            # First attempt: extract embedded digital text
             text = page.get_text("text").strip()
 
-            # Second attempt: OCR scanned pages
             if not text:
                 pix = page.get_pixmap(dpi=200)
-
-                image = Image.open(
-                    io.BytesIO(pix.tobytes("png"))
-                )
-
+                image = Image.open(io.BytesIO(pix.tobytes("png")))
                 text = pytesseract.image_to_string(
                     image,
                     lang="eng"
