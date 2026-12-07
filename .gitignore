@@ -1,0 +1,36 @@
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Database
+*.db
+*.sqlite3
+
+# Uploaded documents
+uploads/
+sample_invoices/private/
+
+# Frontend
+node_modules/
+dist/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+
+storage/
